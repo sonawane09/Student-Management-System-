@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="form-card">
+  <a class="back" href="{{ url_for('index') }}">← Back to Students</a>
+  <h1>{{ heading }}</h1>
+  <form method="post" class="student-form">
+    <label>Full Name *</label>
+    <input name="name" required maxlength="100" value="{{ student.get('name', '') }}">
+    <label>Email *</label>
+    <input type="email" name="email" required maxlength="120" value="{{ student.get('email', '') }}">
+    <label>Phone</label>
+    <input name="phone" maxlength="20" value="{{ student.get('phone', '') }}">
+    <label>Course *</label>
+    <input name="course" required maxlength="100" placeholder="e.g. MCA" value="{{ student.get('course', '') }}">
+    <button class="btn" type="submit">Save Student</button>
+  </form>
+</section>
+{% endblock %}
